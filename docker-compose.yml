@@ -1,0 +1,24 @@
+services:
+  # Development Environment (with Hot Module Replacement/HMR)
+  web-dev:
+    image: node:20-alpine
+    container_name: anniversary-dev
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "9007:5173"
+    environment:
+      - NODE_ENV=development
+    command: npm run dev -- --host 0.0.0.0
+
+  # Production Environment (serving built files via Nginx)
+  web-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: anniversary-prod
+    ports:
+      - "9006:80"
+    restart: always

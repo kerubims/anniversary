@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy 2nd Anniversary ❤️</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-color: #fff0f5;
+        --primary: #d81b60;
+        --secondary: #ff8aab;
+        --text-dark: #333;
+        --white: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-dark);
+        overflow-x: hidden;
+      }
+
+      /* --- 1. HERO & STICKY TEXT --- */
+      .scroll-hero {
+        height: 300vh;
+        position: relative;
+      }
+      .sticky-container {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        overflow: hidden;
+        background: linear-gradient(to bottom, #ffe4e1, #fff0f5);
+      }
+      .message {
+        position: absolute;
+        font-family: "Dancing Script", cursive;
+        font-size: 3.5rem;
+        color: var(--primary);
+        transition:
+          opacity 0.6s,
+          transform 0.8s;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      .message.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* --- 2. MUSIC PLAYER (Floating) --- */
+      .music-player {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: var(--white);
+        padding: 10px 20px;
+        border-radius: 30px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 100;
+        cursor: pointer;
+      }
+      .music-player:hover {
+        transform: scale(1.05);
+      }
+      .music-icon {
+        font-size: 1.5rem;
+        animation: spin 3s linear infinite;
+      }
+      @keyframes spin {
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* --- SECTION GLOBAL --- */
+      .section {
+        padding: 80px 20px;
+        max-width: 1000px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .section-title {
+        font-family: "Dancing Script", cursive;
+        font-size: 3rem;
+        color: var(--primary);
+        margin-bottom: 40px;
+      }
+
+      /* --- 3. TIMELINE --- */
+      .timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .timeline::after {
+        content: "";
+        position: absolute;
+        width: 4px;
+        background-color: var(--secondary);
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        margin-left: -2px;
+      }
+      .tl-item {
+        padding: 10px 40px;
+        position: relative;
+        width: 50%;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+      }
+      .tl-item.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .tl-left {
+        left: 0;
+        text-align: right;
+      }
+      .tl-right {
+        left: 50%;
+        text-align: left;
+      }
+      .tl-content {
+        padding: 20px;
+        background: var(--white);
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      }
+      /* Dots */
+      .tl-item::after {
+        content: "❤️";
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        right: -15px;
+        background: var(--white);
+        border: 4px solid var(--secondary);
+        top: 15px;
+        border-radius: 50%;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 12px;
+      }
+      .tl-right::after {
+        left: -15px;
+      }
+
+      /* --- 4. FLIP CARDS --- */
+      .cards-grid {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .card {
+        background-color: transparent;
+        width: 250px;
+        height: 300px;
+        perspective: 1000px;
+      }
+      .card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        transition: transform 0.8s;
+        transform-style: preserve-3d;
+        cursor: pointer;
+      }
+      .card:hover .card-inner {
+        transform: rotateY(180deg);
+      }
+      .card-front,
+      .card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+      .card-front {
+        background-color: var(--white);
+        color: var(--primary);
+        font-size: 1.5rem;
+      }
+      .card-back {
+        background-color: var(--primary);
+        color: var(--white);
+        transform: rotateY(180deg);
+      }
+
+      /* --- 5. COUNTER & ENVELOPE --- */
+      .counter-box {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 20px;
+        font-size: 1.5rem;
+        color: var(--primary);
+        font-weight: 600;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 50px;
+      }
+      .envelope {
+        width: 300px;
+        height: 200px;
+        background: #fce4ec;
+        margin: 0 auto;
+        position: relative;
+        cursor: pointer;
+        border-radius: 10px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+      .envelope::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-top: 100px solid #f8bbd0;
+        border-right: 150px solid transparent;
+        border-left: 150px solid transparent;
+        transform-origin: top;
+        transition: transform 0.5s;
+        z-index: 3;
+      }
+      .envelope.open::before {
+        transform: rotateX(180deg);
+      }
+      .letter {
+        position: absolute;
+        bottom: 0;
+        left: 10px;
+        right: 10px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        transition: transform 0.8s;
+        z-index: 2;
+        font-size: 0.9rem;
+      }
+      .envelope.open .letter {
+        transform: translateY(-120px);
+        box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+  <body>
+    <audio id="bg-music" loop>
+      <source src="our-song.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="music-player" onclick="toggleMusic()">
+      <div class="music-icon" id="music-icon">💿</div>
+      <span id="music-text">Play Our Song</span>
+    </div>
+
+    <section class="scroll-hero" id="hero">
+      <div class="sticky-container">
+        <h1 id="text1" class="message active">Terima kasih sayang...</h1>
+        <h1 id="text2" class="message">Untuk 2 Tahun kita bersama</h1>
+        <h1 id="text3" class="message">I Love You Forever ❤️</h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Perjalanan Kita</h2>
+      <div class="timeline">
+        <div class="tl-item tl-left">
+          <div class="tl-content">
+            <h3>Awal Jadian</h3>
+            <p>
+              Hari di mana semuanya dimulai. Gak nyangka bakal sejauh ini sama
+              kamu.
+            </p>
+          </div>
+        </div>
+        <div class="tl-item tl-right">
+          <div class="tl-content">
+            <h3>Ngerawat Anabul Bareng 🐾</h3>
+            <p>
+              Momen repot tapi seru ngurusin kucing yang tiba-tiba mogok makan
+              dan muntah-muntah. Bukti kita bisa team-work!
+            </p>
+          </div>
+        </div>
+        <div class="tl-item tl-left">
+          <div class="tl-content">
+            <h3>Support System Skripsi & Project 💻</h3>
+            <p>
+              Makasih ya udah sabar nemenin aku coding, ngerjain project
+              Laravel, sampai begadang ngurusin skripsi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Kenapa Aku Sayang Kamu?</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front">Alasan #1 ✨</div>
+            <div class="card-back">
+              <p>Kesabaran kamu yang luar biasa ngehadepin aku setiap hari.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front">Alasan #2 😊</div>
+            <div class="card-back">
+              <p>
+                Senyum kamu yang selalu jadi moodbooster kalau lagi mumet liat
+                error.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front">Alasan #3 ❤️</div>
+            <div class="card-back">
+              <p>Karena kamu adalah kamu. Sederhana, tapi berarti segalanya.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Waktu Bersama & Harapan</h2>
+      <div class="counter-box" id="time-counter">Menghitung waktu...</div>
+
+      <div class="envelope" onclick="this.classList.toggle('open')">
+        <div class="letter">
+          <strong>Untuk Sayangku,</strong><br /><br />
+          Selamat hari jadi yang ke-2 tahun! Semoga kita bisa terus tumbuh
+          bareng, saling melengkapi, dan wujudin mimpi-mimpi kita ke depannya.
+          Love you to the moon and back! <br /><br />
+          <em>Klik amplop untuk menutup</em>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // --- Logika Sticky Text ---
+      const hero = document.getElementById("hero");
+      const text1 = document.getElementById("text1");
+      const text2 = document.getElementById("text2");
+      const text3 = document.getElementById("text3");
+
+      window.addEventListener("scroll", () => {
+        const rect = hero.getBoundingClientRect();
+        let scrollPercent =
+          Math.abs(rect.top) / (hero.offsetHeight - window.innerHeight);
+        if (rect.top > 0) scrollPercent = 0;
+        if (scrollPercent > 1) scrollPercent = 1;
+
+        if (scrollPercent < 0.33) {
+          text1.classList.add("active");
+          text2.classList.remove("active");
+          text3.classList.remove("active");
+        } else if (scrollPercent >= 0.33 && scrollPercent < 0.66) {
+          text1.classList.remove("active");
+          text2.classList.add("active");
+          text3.classList.remove("active");
+        } else {
+          text1.classList.remove("active");
+          text2.classList.remove("active");
+          text3.classList.add("active");
+        }
+      });
+
+      // --- Logika Music Player ---
+      const audio = document.getElementById("bg-music");
+      const musicText = document.getElementById("music-text");
+      const musicIcon = document.getElementById("music-icon");
+      let isPlaying = false;
+
+      function toggleMusic() {
+        if (isPlaying) {
+          audio.pause();
+          musicText.innerText = "Play Our Song";
+          musicIcon.style.animationPlayState = "paused";
+        } else {
+          audio.play();
+          musicText.innerText = "Playing... 🎵";
+          musicIcon.style.animationPlayState = "running";
+        }
+        isPlaying = !isPlaying;
+      }
+
+      // --- Logika Timeline Fade In (Intersection Observer) ---
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.2 },
+      );
+
+      document.querySelectorAll(".tl-item").forEach((item) => {
+        observer.observe(item);
+      });
+
+      // --- Logika Live Counter ---
+      // GANTI TANGGAL JADIAN DI SINI (Format: YYYY-MM-DD)
+      const startDate = new Date("2024-03-12T00:00:00").getTime();
+
+      setInterval(() => {
+        const now = new Date().getTime();
+        const distance = now - startDate;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("time-counter").innerHTML =
+          `${days} Hari, ${hours} Jam, ${minutes} Menit, ${seconds} Detik`;
+      }, 1000);
+    </script>
+  </body>
+</html>
